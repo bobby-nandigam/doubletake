@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="418" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="450" y="46" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">How DOUBLETAKE tests your payment code</text>
+  <text x="450" y="76" text-anchor="middle" font-size="15" fill="#64748b">It plays out thousands of real-world payment situations — safely, with fake money.</text>
+
+  <!-- Customer -->
+  <rect x="35" y="120" width="175" height="100" rx="14" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2"/>
+  <text x="122" y="162" text-anchor="middle" font-size="34">👤</text>
+  <text x="122" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">Customer</text>
+
+  <!-- Merchant -->
+  <rect x="350" y="120" width="200" height="100" rx="14" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2"/>
+  <text x="450" y="160" text-anchor="middle" font-size="32">🏪</text>
+  <text x="450" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#14532D">Your shop's code</text>
+  <text x="450" y="208" text-anchor="middle" font-size="12" fill="#166534">(runs unchanged)</text>
+
+  <!-- DoubleTake -->
+  <rect x="685" y="120" width="180" height="100" rx="14" fill="#EDE9FE" stroke="#A78BFA" stroke-width="2"/>
+  <text x="775" y="158" text-anchor="middle" font-size="30">🧪</text>
+  <text x="775" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">DOUBLETAKE</text>
+  <text x="775" y="206" text-anchor="middle" font-size="11.5" fill="#5B21B6">stand-in for Razorpay</text>
+
+  <!-- customer <-> merchant -->
+  <line x1="210" y1="170" x2="345" y2="170" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="277" y="158" text-anchor="middle" font-size="12" fill="#475569">taps “Pay”</text>
+
+  <!-- merchant <-> doubletake -->
+  <line x1="550" y1="150" x2="680" y2="150" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="615" y="140" text-anchor="middle" font-size="11.5" fill="#475569">charge request</text>
+  <line x1="680" y1="192" x2="550" y2="192" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="615" y="210" text-anchor="middle" font-size="11.5" fill="#475569">confirmations</text>
+
+  <!-- chaos band -->
+  <rect x="350" y="250" width="515" height="60" rx="12" fill="#FEE2E2" stroke="#F87171" stroke-width="2"/>
+  <text x="607" y="276" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">💥 DOUBLETAKE throws chaos at the messages</text>
+  <text x="607" y="297" text-anchor="middle" font-size="12" fill="#B91C1C">loses them · sends twice · delays · times out mid-charge · double-taps</text>
+
+  <!-- checker -->
+  <rect x="35" y="250" width="285" height="120" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="2"/>
+  <text x="177" y="286" text-anchor="middle" font-size="30">🔎</text>
+  <text x="177" y="318" text-anchor="middle" font-size="15" font-weight="700" fill="#713F12">The Checker watches</text>
+  <text x="177" y="340" text-anchor="middle" font-size="12.5" fill="#854D0E">“Did the money and the order</text>
+  <text x="177" y="357" text-anchor="middle" font-size="12.5" fill="#854D0E">stay in agreement?”</text>
+
+  <line x1="350" y1="300" x2="322" y2="305" stroke="#CA8A04" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>

@@ -1,13 +1,58 @@
 # DOUBLETAKE
 
-A deterministic chaos simulator and invariant checker for payment integrations
-(Razorpay / UPI). It runs your merchant app against a fake, fully deterministic
-payment backend while injecting the nasty real-world conditions — dropped and
-duplicated webhooks, commit-then-timeout API calls, double-taps, refund/dispute
-races — and checks that your **order state** and **money state** stay consistent.
+**A crash-test dummy for online-payment code.** It safely rehearses thousands of
+things that go wrong during real payments — a confirmation that never arrives, one
+that arrives twice, a charge that times out halfway — and tells you, in plain terms,
+whenever your shop would **lose money, give away goods, or charge a customer twice.**
 
-Think *Jepsen + Hypothesis for merchant payment code*. One seed drives everything;
-the same seed replays a byte-identical history. CLI- and CI-first. No dashboards.
+No real money. No real cards. It never touches your live payment account.
+
+## In plain English
+
+Imagine a customer pays on your website. Behind the scenes, your code and the payment
+company (Razorpay) exchange a flurry of messages. On a bad day, some of those messages
+get **lost, duplicated, delayed, or cut off mid-way** — and that's exactly when payment
+code quietly breaks and money goes missing.
+
+DOUBLETAKE stands in for the payment company and deliberately causes that bad day, over
+and over, while watching whether your order records and the actual money ever fall out
+of sync.
+
+![How DOUBLETAKE works](docs/images/how-it-works.svg)
+
+### Why it matters
+
+![The bugs that cost money](docs/images/the-problem.svg)
+
+A normal test checks "did the website reply "OK?"" — but a payment can reply "OK" and
+**still** leave a customer charged with nothing to show for it, or ship an order twice.
+DOUBLETAKE checks the thing that actually matters: **did the money and the order stay in
+agreement?**
+
+### What it promises to catch
+
+- 💸 **Paid but not delivered** — money taken, order never fulfilled.
+- 🎁 **Delivered for free** — order fulfilled with no real payment behind it.
+- 🔁 **Done twice** — the same order shipped, or the same refund paid, more than once.
+- 💰 **Paid out more than taken in** — refunds plus lost disputes exceeding the charge.
+- ⚖️ **Refund during an open dispute** — paying twice for one complaint.
+- 🔓 **Trusting a forged message** — acting on a fake "payment done" notification.
+- 🔄 **Drifting out of sync** — your records disagreeing with the real payment state.
+
+When it finds a problem, it **shrinks it to the simplest possible example** and writes a
+ready-made test, so once you fix it, it can never silently come back.
+
+---
+
+> _The rest of this page is for developers._
+
+Technically: a deterministic chaos simulator and invariant checker for payment
+integrations (Razorpay / UPI) — *Jepsen + Hypothesis for merchant payment code*. It runs
+your merchant app against a fake, fully deterministic payment backend while injecting
+dropped/duplicated/reordered webhooks, commit-then-timeout API calls, double-taps and
+refund/dispute races, and checks that your **order state** and **money state** stay
+consistent. One seed drives everything; the same seed replays a byte-identical history.
+CLI- and CI-first. No dashboards.
 
 > **Status: M5 — shrinker (MVP core complete).** On a violation, DOUBLETAKE
 > delta-debugs the scenario down to a minimal reproducer and emits a Go
