@@ -1,0 +1,14 @@
+# Build output
+/bin/
+/doubletake
+*.test
+*.out
+
+# Go
+/vendor/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
