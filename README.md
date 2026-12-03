@@ -31,13 +31,13 @@ agreement?**
 
 ### What it promises to catch
 
-- 💸 **Paid but not delivered** — money taken, order never fulfilled.
-- 🎁 **Delivered for free** — order fulfilled with no real payment behind it.
-- 🔁 **Done twice** — the same order shipped, or the same refund paid, more than once.
-- 💰 **Paid out more than taken in** — refunds plus lost disputes exceeding the charge.
-- ⚖️ **Refund during an open dispute** — paying twice for one complaint.
-- 🔓 **Trusting a forged message** — acting on a fake "payment done" notification.
-- 🔄 **Drifting out of sync** — your records disagreeing with the real payment state.
+- **Paid but not delivered** — money taken, order never fulfilled.
+- **Delivered for free** — order fulfilled with no real payment behind it.
+- **Done twice** — the same order shipped, or the same refund paid, more than once.
+- **Paid out more than taken in** — refunds plus lost disputes exceeding the charge.
+- **Refund during an open dispute** — paying twice for one complaint.
+- **Trusting a forged message** — acting on a fake "payment done" notification.
+- **Drifting out of sync** — your records disagreeing with the real payment state.
 
 When it finds a problem, it **shrinks it to the simplest possible example** and writes a
 ready-made test, so once you fix it, it can never silently come back.
@@ -96,11 +96,11 @@ Design assumptions are recorded in [DECISIONS.md](DECISIONS.md).
 
 | Milestone | Contents |
 |-----------|----------|
-| **M1 ✅** | Deterministic core: clock, scheduler, seeded RNG, history, determinism test |
-| **M2 ✅** | Razorpay-compatible simulator: Orders/Payments/Refunds/Disputes, UPI state machine, HMAC signing, HTTP server |
-| **M3 ✅** | Fault injector (webhook drop/dup/delay/reorder, API 5xx/slow/commit-then-timeout), 5 customer programs, merchant adapter (HTTP/SQL), process controller |
-| **M4 ✅** | Checker (invariants I1–I7) + 7-app bug zoo (5 buggy + 2 correct controls); `doubletake check` / `bench` + detection report |
-| **M5 ✅** | Shrinker: delta-debug (ddmin) to a minimal 1-step failing trace; emits a Go regression test + language-agnostic YAML scenario |
+| **M1 ✓** | Deterministic core: clock, scheduler, seeded RNG, history, determinism test |
+| **M2 ✓** | Razorpay-compatible simulator: Orders/Payments/Refunds/Disputes, UPI state machine, HMAC signing, HTTP server |
+| **M3 ✓** | Fault injector (webhook drop/dup/delay/reorder, API 5xx/slow/commit-then-timeout), 5 customer programs, merchant adapter (HTTP/SQL), process controller |
+| **M4 ✓** | Checker (invariants I1–I7) + 7-app bug zoo (5 buggy + 2 correct controls); `doubletake check` / `bench` + detection report |
+| **M5 ✓** | Shrinker: delta-debug (ddmin) to a minimal 1-step failing trace; emits a Go regression test + language-agnostic YAML scenario |
 | **+** | Cross-process HTTP harness: zero-dependency **Python** and **Node** merchant apps driven over real HTTP against the sim; proves I1/I3/I6 are caught the same in any language |
 | M6 | Fidelity contract tests vs real Razorpay test mode; `FIDELITY.md` |
 | M7 | `doubletake fix` agent loop with harness verification |
