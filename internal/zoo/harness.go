@@ -31,6 +31,24 @@ func AllSteps() []string {
 	return []string{StepDoubleTap, StepCloseTab, StepHappy, StepForgedWebhook, StepForgedCallback, StepDispute}
 }
 
+// stepLabels gives each step a plain-English description for UIs.
+var stepLabels = map[string]string{
+	StepDoubleTap:      "Customer double-taps “Pay”",
+	StepCloseTab:       "Customer closes the tab right after paying",
+	StepHappy:          "A normal, clean order",
+	StepForgedWebhook:  "Attacker sends a forged “payment done” webhook",
+	StepForgedCallback: "Attacker forges the browser return (callback)",
+	StepDispute:        "Order is refunded, then a dispute is lost",
+}
+
+// StepLabel returns a plain-English description of a scenario step.
+func StepLabel(step string) string {
+	if l, ok := stepLabels[step]; ok {
+		return l
+	}
+	return step
+}
+
 // stepCart maps a step to the cart id it acts on.
 var stepCart = map[string]string{
 	StepDoubleTap:      "CART-doubletap",

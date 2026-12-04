@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DOUBLETAKE — a crash-test dummy for payment code</title>
+<meta name="description" content="DOUBLETAKE safely rehearses thousands of things that go wrong during online payments and tells you when your code would lose money, give away goods, or charge twice. Try the real engine live in your browser." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%237c9cff'/></svg>" />
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="dot"></span> DOUBLETAKE</div>
+  <nav class="top-links">
+    <a href="#demo">Live demo</a>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/bobby-nandigam/doubletake" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1>A crash-test dummy for <span class="grad">online-payment code</span></h1>
+    <p class="lead">It safely rehearses thousands of things that go wrong during real payments — a confirmation that never arrives, one that arrives twice, a charge that times out halfway — and tells you whenever your shop would <b>lose money, give away goods, or charge a customer twice.</b></p>
+    <div class="badges">
+      <span class="badge">No real money · never touches a live account</span>
+      <span class="badge">Checks <b>money vs. orders</b>, not status codes</span>
+      <span class="badge">This page runs the <b>real Go engine</b> in your browser (WebAssembly)</span>
+    </div>
+  </section>
+
+  <!-- ================= LIVE DEMO ================= -->
+  <section id="demo">
+    <h2 class="section-title">Try it live</h2>
+    <p class="section-sub">Pick a shop's payment code, then hit <b>Run chaos test</b>. The real checker runs right here and reports whether money and orders stayed in agreement.</p>
+
+    <div class="panel">
+      <div id="boot" class="loading"><span class="spinner"></span> Loading the DOUBLETAKE engine…</div>
+
+      <div id="demoUI" style="display:none">
+        <div class="demo-grid">
+          <div>
+            <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Choose a shop's code</div>
+            <div class="app-list" id="appList"></div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <button class="btn" id="runBtn">▶ Run chaos test</button>
+              <button class="btn ghost" id="shrinkBtn" disabled>✓ Shrink to minimal cause</button>
+              <span class="seedbox">seed <input id="seed" type="number" value="1" min="0" /></span>
+              <button class="btn ghost" id="randBtn" title="Randomize seed">🎲</button>
+            </div>
+            <div id="result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how">
+    <h2 class="section-title">In plain English</h2>
+    <p class="section-sub">When a customer pays, your code and the payment company swap a flurry of messages. On a bad day some get lost, duplicated, delayed or cut off — and that's exactly when payment code quietly breaks.</p>
+    <div class="diagram"><img src="how-it-works.svg" alt="How DOUBLETAKE works: a customer pays your shop's code, which talks to DOUBLETAKE standing in for Razorpay, while chaos is thrown at the messages and a checker watches whether money and orders agree." /></div>
+    <div class="diagram"><img src="the-problem.svg" alt="The two money-losing outcomes: paid but never delivered, and charged or refunded twice." /></div>
+  </section>
+
+  <!-- ================= WHAT IT CHECKS ================= -->
+  <section>
+    <h2 class="section-title">What it promises to catch</h2>
+    <p class="section-sub">Seven money-safety rules. A payment can reply “200 OK” and still break any of them.</p>
+    <div class="checks" id="checks"></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>DOUBLETAKE</b> — open-source, built by <a href="https://github.com/bobby-nandigam" target="_blank" rel="noopener">Bobby Nandigam</a>. <a href="https://github.com/bobby-nandigam/doubletake" target="_blank" rel="noopener">View the code →</a></div>
+    <div class="note">Honest status: an early alpha. Everything on this page is produced by the real Go engine (compiled to WebAssembly) — no mocked results. It mimics Razorpay/UPI; fidelity against the real test-mode API is the next milestone and isn't claimed yet.</div>
+  </div>
+</footer>
+
+<script src="wasm_exec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

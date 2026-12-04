@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="1" y="1" width="898" height="328" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="450" y="46" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">The bugs that quietly cost real money</text>
+  <text x="450" y="76" text-anchor="middle" font-size="14.5" fill="#64748b">A payment can reply “200 OK” and money can still go missing. DOUBLETAKE catches these:</text>
+
+  <!-- Card A -->
+  <rect x="45" y="110" width="385" height="185" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="72" y="156" font-size="32">😱</text>
+  <text x="120" y="150" font-size="18" font-weight="700" fill="#991B1B">Paid, but never delivered</text>
+  <text x="72" y="192" font-size="13.5" fill="#7F1D1D">The “payment done” message was dropped,</text>
+  <text x="72" y="212" font-size="13.5" fill="#7F1D1D">or the customer closed the tab — so the code</text>
+  <text x="72" y="232" font-size="13.5" fill="#7F1D1D">never marked the order paid.</text>
+  <text x="72" y="266" font-size="13.5" font-weight="700" fill="#991B1B">→ Customer is charged and gets nothing.</text>
+
+  <!-- Card B -->
+  <rect x="470" y="110" width="385" height="185" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="497" y="156" font-size="32">🧾</text>
+  <text x="545" y="150" font-size="18" font-weight="700" fill="#991B1B">Charged or refunded twice</text>
+  <text x="497" y="192" font-size="13.5" fill="#7F1D1D">A message arrived twice, or a timeout made</text>
+  <text x="497" y="212" font-size="13.5" fill="#7F1D1D">the code retry — so it shipped or refunded</text>
+  <text x="497" y="232" font-size="13.5" fill="#7F1D1D">the same order more than once.</text>
+  <text x="497" y="266" font-size="13.5" font-weight="700" fill="#991B1B">→ You lose the goods or the money.</text>
+</svg>
