@@ -31,9 +31,9 @@ async function boot() {
     res = await WebAssembly.instantiate(bytes, go.importObject);
   }
   go.run(res.instance); // never resolves (engine stays alive); do not await
-  // wait until the engine has registered its functions
-  for (let i = 0; i < 200 && !window.dtReady; i++) await new Promise(r => setTimeout(r, 25));
-  if (!window.dtReady) { document.getElementById("boot").textContent = "Could not start the engine."; return; }
+  // wait until the engine has registered its functions (generous for slow links)
+  for (let i = 0; i < 600 && !window.dtReady; i++) await new Promise(r => setTimeout(r, 50));
+  if (!window.dtReady) { document.getElementById("boot").textContent = "Could not start the engine — please refresh."; return; }
 
   document.getElementById("boot").style.display = "none";
   document.getElementById("demoUI").style.display = "block";
@@ -87,11 +87,33 @@ function wireControls() {
 
 function seed() { return parseInt(document.getElementById("seed").value || "0", 10) || 0; }
 
+let runCount = 0;
+
 function run() {
-  const r = JSON.parse(window.dtRun(selected, seed()));
+  const btn = document.getElementById("runBtn");
+  btn.disabled = true;
+  btn.classList.add("running");
+  const label = btn.dataset.label || btn.textContent;
+  btn.dataset.label = label;
+  btn.textContent = "Running…";
+  // brief delay so the "Running…" state is visible even though compute is instant
+  setTimeout(() => {
+    try {
+      renderRun(JSON.parse(window.dtRun(selected, seed())));
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("running");
+      btn.textContent = label;
+    }
+  }, 160);
+}
+
+function renderRun(r) {
+  runCount++;
   const out = document.getElementById("result");
   const shrinkBtn = document.getElementById("shrinkBtn");
   out.innerHTML = "";
+  out.appendChild(el(`<div class="runline">Ran the full chaos battery · app <b>${esc(r.app)}</b> · seed <b>${r.seed}</b> · run #${runCount}</div>`));
 
   // verdict
   if (r.pass) {
@@ -130,6 +152,11 @@ function run() {
   // clear any old shrink panel
   const old = document.getElementById("shrinkBox");
   if (old) old.remove();
+
+  // re-trigger the fade-in animation so every run visibly refreshes
+  out.classList.remove("flash");
+  void out.offsetWidth;
+  out.classList.add("flash");
 }
 
 function doShrink() {

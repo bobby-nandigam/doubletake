@@ -141,6 +141,11 @@ pre.code {
 }
 pre.code.timeline { color: #bfe6cf; }
 
+@keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#result.flash > * { animation: popIn .26s ease both; }
+.runline { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+button.btn.running { opacity: .75; }
+
 .loading { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 10px; }
 .spinner { width: 16px; height: 16px; border: 2px solid var(--line2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
