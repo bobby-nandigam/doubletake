@@ -7,6 +7,12 @@ whenever your shop would **lose money, give away goods, or charge a customer twi
 
 No real money. No real cards. It never touches your live payment account.
 
+### ▶ Try it live — [doubletake-mocha.vercel.app](https://doubletake-mocha.vercel.app)
+
+Pick a shop's payment code, hit **Run chaos test**, and watch the real checker (the
+actual Go engine, compiled to WebAssembly) decide whether money and orders stayed in
+agreement — right in your browser, no install.
+
 ## In plain English
 
 Imagine a customer pays on your website. Behind the scenes, your code and the payment
